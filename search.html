@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="dot"></span> Music</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search</a>
+        <a href="library.html">Library</a>
+        <a href="playlist.html">Playlists</a>
+        <a href="subscription.html">Subscription</a>
+      </div>
+      <div class="nav-right" data-auth="box"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Sections: Search bar, Results Songs, (Artists/Albums are part of same query), Footer -->
+    <div class="panel form">
+      <h2 style="margin:0 0 10px;">Search</h2>
+      <div class="field" style="margin-top:0;">
+        <label>Search songs / artists / albums</label>
+        <input id="searchInput" placeholder="e.g. Arijit, Love, Remix..." />
+      </div>
+      <div class="msg" data-msg="search"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Results</h2>
+        <div class="muted">Songs</div>
+      </div>
+      <div class="panel" style="padding:12px;">
+        <div class="grid-cards" id="searchResults"></div>
+      </div>
+    </div>
+
+    <div class="footer">Search suggestions and filters can be added later.</div>
+  </div>
+
+  <div class="playerbar">
+    <div class="player-inner">
+      <div class="p-now">
+        <div class="p-cover"><img data-p="cover" alt="" /></div>
+        <div class="p-text">
+          <div class="p-title" data-p="title">Nothing playing</div>
+          <div class="p-artist" data-p="artist">—</div>
+        </div>
+      </div>
+      <div>
+        <div class="p-controls">
+          <button class="iconbtn" data-p="prev">Prev</button>
+          <button class="iconbtn" data-p="play">Play</button>
+          <button class="iconbtn" data-p="next">Next</button>
+        </div>
+        <div class="seek" style="margin-top:6px;">
+          <div class="small" data-p="cur">0:00</div>
+          <input data-p="seek" type="range" min="0" max="100" value="0" />
+          <div class="small" data-p="dur">--:--</div>
+        </div>
+      </div>
+      <div class="p-right">
+        <div class="small">Vol</div>
+        <input data-p="vol" type="range" min="0" max="1" step="0.01" value="0.8" />
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
+

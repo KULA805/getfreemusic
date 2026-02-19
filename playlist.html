@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Playlists</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="dot"></span> Music</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search</a>
+        <a href="library.html">Library</a>
+        <a href="playlist.html">Playlists</a>
+        <a href="subscription.html">Subscription</a>
+      </div>
+      <div class="nav-right" data-auth="box"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Sections:
+      1) Playlist Sidebar (create + list)
+      2) Playlist Detail Header
+      3) Song List in Playlist
+      4) Add Song Section
+    -->
+    <div class="msg" data-msg="playlist"></div>
+    <div class="panel" style="padding:12px;">
+      <div style="display:grid;grid-template-columns:360px 1fr;gap:12px;">
+        <div>
+          <div class="card">
+            <div class="title">Create playlist</div>
+            <form id="createPlaylistForm" style="margin-top:8px;">
+              <div class="field" style="margin-top:0;">
+                <label>Playlist name</label>
+                <input name="name" placeholder="My Favorites" required />
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit">Create</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="section" style="margin-top:12px;">
+            <div class="section-head">
+              <h2>My playlists</h2>
+              <div class="muted">Click to open</div>
+            </div>
+            <div class="grid-cards" id="playlistList" style="grid-template-columns:1fr;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="title" id="playlistTitle">Playlist</div>
+            <div class="meta">Play songs, remove songs, and add new ones.</div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h2>Playlist songs</h2>
+              <div class="muted">Streaming via backend</div>
+            </div>
+            <div class="grid-cards" id="playlistSongs" style="grid-template-columns:repeat(2,1fr);"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h2>Add song</h2>
+              <div class="muted">Pick from all songs</div>
+            </div>
+            <div class="card">
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <select id="addSongSelect" style="flex:1;min-width:220px;"></select>
+                <button class="btn" id="addSongBtn" type="button">Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">Playlists use tables `playlists` and `playlist_songs`.</div>
+  </div>
+
+  <div class="playerbar">
+    <div class="player-inner">
+      <div class="p-now">
+        <div class="p-cover"><img data-p="cover" alt="" /></div>
+        <div class="p-text">
+          <div class="p-title" data-p="title">Nothing playing</div>
+          <div class="p-artist" data-p="artist">—</div>
+        </div>
+      </div>
+      <div>
+        <div class="p-controls">
+          <button class="iconbtn" data-p="prev">Prev</button>
+          <button class="iconbtn" data-p="play">Play</button>
+          <button class="iconbtn" data-p="next">Next</button>
+        </div>
+        <div class="seek" style="margin-top:6px;">
+          <div class="small" data-p="cur">0:00</div>
+          <input data-p="seek" type="range" min="0" max="100" value="0" />
+          <div class="small" data-p="dur">--:--</div>
+        </div>
+      </div>
+      <div class="p-right">
+        <div class="small">Vol</div>
+        <input data-p="vol" type="range" min="0" max="1" step="0.01" value="0.8" />
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/playlist.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Music App</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 1) Header / Navbar -->
+  <div class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="dot"></span> Music</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search</a>
+        <a href="library.html">Library</a>
+        <a href="playlist.html">Playlists</a>
+        <a href="subscription.html">Subscription</a>
+        <a href="admin/">Admin</a>
+      </div>
+      <div class="nav-right" data-auth="box">
+        <!-- injected by common.js -->
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 2) Hero Banner -->
+    <div class="panel hero">
+      <div class="hero-main">
+        <h1>Stream your favorites</h1>
+        <div class="sub">Browse trending tracks, discover new releases, and build playlists. Premium songs are protected and stream via the backend.</div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="search.html">Search songs</a>
+          <a class="btn secondary" href="playlist.html">Create playlist</a>
+        </div>
+        <div class="msg" data-msg="home"></div>
+      </div>
+      <div class="hero-side">
+        <div style="font-weight:800;margin-bottom:8px;">Quick tips</div>
+        <div class="sub">
+          - Add songs in <b>Admin → Songs</b><br/>
+          - Then play from <b>Trending</b><br/>
+          - Like songs to see them in <b>Library</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3) Trending Songs -->
+    <div class="section">
+      <div class="section-head">
+        <h2>Trending songs</h2>
+        <div class="muted">Most recent uploads (template)</div>
+      </div>
+      <div class="panel" style="padding:12px;">
+        <div class="grid-cards" id="trendingSongs"></div>
+      </div>
+    </div>
+
+    <!-- 4) New Releases -->
+    <div class="section">
+      <div class="section-head">
+        <h2>New releases</h2>
+        <div class="muted">Freshly added tracks</div>
+      </div>
+      <div class="panel" style="padding:12px;">
+        <div class="grid-cards" id="newReleases"></div>
+      </div>
+    </div>
+
+    <!-- 5) Top Artists (static section placeholder) -->
+    <div class="section">
+      <div class="section-head">
+        <h2>Top artists</h2>
+        <div class="muted">Connect artists table later</div>
+      </div>
+      <div class="panel" style="padding:12px;">
+        <div class="grid-cards">
+          <div class="card"><div class="cover"></div><div class="title">Artist A</div><div class="meta">Popular</div></div>
+          <div class="card"><div class="cover"></div><div class="title">Artist B</div><div class="meta">Trending</div></div>
+          <div class="card"><div class="cover"></div><div class="title">Artist C</div><div class="meta">New</div></div>
+          <div class="card"><div class="cover"></div><div class="title">Artist D</div><div class="meta">Recommended</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6) Recommended Playlists (static section placeholder) -->
+    <div class="section">
+      <div class="section-head">
+        <h2>Recommended playlists</h2>
+        <div class="muted">Playlists are created in Playlists page</div>
+      </div>
+      <div class="panel" style="padding:12px;">
+        <div class="grid-cards">
+          <div class="card"><div class="cover"></div><div class="title">Workout Mix</div><div class="meta">Energy boost</div></div>
+          <div class="card"><div class="cover"></div><div class="title">Chill Vibes</div><div class="meta">Relax</div></div>
+          <div class="card"><div class="cover"></div><div class="title">Top Hits</div><div class="meta">Most played</div></div>
+          <div class="card"><div class="cover"></div><div class="title">Focus</div><div class="meta">Study time</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7) Footer -->
+    <div class="footer">
+      <div>About • Contact • Privacy</div>
+      <div style="margin-top:6px;">© <span id="year"></span> Music App Template</div>
+    </div>
+  </div>
+
+  <!-- Player bar (common) -->
+  <div class="playerbar">
+    <div class="player-inner">
+      <div class="p-now">
+        <div class="p-cover"><img data-p="cover" alt="" /></div>
+        <div class="p-text">
+          <div class="p-title" data-p="title">Nothing playing</div>
+          <div class="p-artist" data-p="artist">—</div>
+        </div>
+      </div>
+      <div>
+        <div class="p-controls">
+          <button class="iconbtn" data-p="prev">Prev</button>
+          <button class="iconbtn" data-p="play">Play</button>
+          <button class="iconbtn" data-p="next">Next</button>
+        </div>
+        <div class="seek" style="margin-top:6px;">
+          <div class="small" data-p="cur">0:00</div>
+          <input data-p="seek" type="range" min="0" max="100" value="0" />
+          <div class="small" data-p="dur">--:--</div>
+        </div>
+      </div>
+      <div class="p-right">
+        <div class="small">Vol</div>
+        <input data-p="vol" type="range" min="0" max="1" step="0.01" value="0.8" />
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
